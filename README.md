@@ -1,4 +1,4 @@
-# AI-Hire
+# AI Hiring Agent
 
 An intelligent, agentic AI system that automates candidate evaluation by analyzing resumes against job descriptions. Built with LangGraph for multi-agent orchestration and powered by Groq's fast LLM inference.
 
