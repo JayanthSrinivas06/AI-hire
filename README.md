@@ -267,7 +267,7 @@ AI-hire/
 
 ## Testing the System
 
-Sample data is provided in the `samples/` directory:
+Sample data is provided in the `samples/` directory for quick testing:
 
 **Job Description**: Senior Full-Stack Developer role with React/Node.js requirements
 
@@ -277,6 +277,13 @@ Sample data is provided in the `samples/` directory:
 3. `candidate3_weak.txt` - Weak match with keyword stuffing (expected score: 30-50)
 
 The third resume intentionally contains keyword stuffing to demonstrate the system's ability to detect and penalize such tactics.
+
+**To test quickly:**
+1. Open the frontend in your browser
+2. Copy the content from `samples/job_description.txt` and paste it into the Job Description field
+3. Upload all three resume files from `samples/resumes/` folder
+4. Click "Analyze Candidates" to see the AI agents in action
+5. Download the PDF report to see the formatted evaluation
 
 ## Key Features
 
