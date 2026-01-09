@@ -192,7 +192,7 @@ TEMPERATURE=0.3
 ## Setup Instructions
 
 ### Prerequisites
-- Python 3.8 or higher
+- Python 3.10 or higher
 - Groq API key (free at https://console.groq.com)
 
 ### Installation
