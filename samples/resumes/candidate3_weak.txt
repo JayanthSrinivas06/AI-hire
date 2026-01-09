@@ -1,42 +1,47 @@
 DAVID THOMPSON
-Developer & Tech Enthusiast
+Junior Developer
 Email: david.t@email.com
 
 PROFESSIONAL PROFILE
-Highly skilled developer with extensive experience in JavaScript JavaScript JavaScript React React React Node.js Node.js Python Python Python TypeScript TypeScript. Expert in full-stack development full-stack development full-stack development. Proficient in AWS AWS AWS Docker Docker Kubernetes Kubernetes microservices microservices RESTful APIs RESTful APIs GraphQL GraphQL PostgreSQL PostgreSQL MongoDB MongoDB.
+Entry-level developer with some experience in web development. Familiar with basic programming concepts and eager to learn. Have worked on small projects and personal websites.
 
 CORE COMPETENCIES
-JavaScript, React, React.js, ReactJS, Node, Node.js, NodeJS, Python, TypeScript, TypeScript, Full-Stack, Full Stack Development, Frontend, Backend, AWS, Cloud, Docker, Kubernetes, Microservices, REST API, RESTful, GraphQL, SQL, NoSQL, PostgreSQL, Postgres, MongoDB, Mongo, Database, CI/CD, DevOps, Agile, Scrum
+HTML, CSS, jQuery, PHP, MySQL, WordPress, Bootstrap, Basic JavaScript
 
 WORK HISTORY
 
-Full-Stack Developer | Various Companies | 2019 - Present
-- Developed applications using JavaScript React Node.js TypeScript
-- Worked with databases PostgreSQL MongoDB
-- Implemented microservices architecture microservices
-- Used AWS cloud services Docker Kubernetes
-- Built RESTful APIs GraphQL APIs
-- Agile development Scrum methodologies
+Web Developer Intern | Small Marketing Agency | 2022 - 2023
+- Created simple WordPress websites for clients
+- Modified existing themes and plugins
+- Basic HTML/CSS updates to landing pages
+- Helped with website maintenance tasks
+- Learned about web hosting and domain management
 
-Developer | Tech Startup | 2018 - 2019
-- JavaScript development React frontend
-- Node.js backend development
-- Database management SQL NoSQL
+Freelance Web Designer | Self-Employed | 2021 - 2022
+- Built personal websites using WordPress
+- Created basic contact forms
+- Customized pre-made templates
+- Managed client communications
 
-TECHNICAL EXPERTISE
-Frontend Technologies: React, React.js, JavaScript, TypeScript, HTML5, CSS3, Redux, Next.js, Vue.js, Angular
-Backend Technologies: Node.js, Python, Express, FastAPI, Django, Flask, REST, GraphQL, Microservices
-Databases: PostgreSQL, MySQL, MongoDB, Redis, DynamoDB, Cassandra
-Cloud & Infrastructure: AWS, Azure, GCP, Docker, Kubernetes, Jenkins, CI/CD, Terraform
-Additional Skills: Git, GitHub, GitLab, JIRA, Agile, Scrum, TDD, System Design, Architecture
+TECHNICAL SKILLS
+Frontend: HTML5, CSS3, jQuery, Bootstrap, WordPress
+Backend: PHP (basic), MySQL (basic)
+Tools: FileZilla, cPanel, Photoshop, Figma
+Version Control: Git (learning)
 
 EDUCATION
-Computer Science Degree
-Online University | 2015 - 2018
+Associate Degree in Web Design
+Community College | 2019 - 2021
+
+PROJECTS
+- Personal Portfolio Website (HTML/CSS/jQuery)
+- Blog Template (WordPress)
+- Restaurant Website (WordPress with custom theme)
+- Contact Form Plugin (PHP)
 
 ACHIEVEMENTS
-- Built scalable applications
-- Worked with modern technologies
-- Strong problem-solving skills
-- Excellent team collaboration
-- Fast learner and adaptable
+- Completed 10+ freelance projects
+- Self-taught in web technologies
+- Good eye for design
+- Responsive to feedback
+- Punctual and reliable
