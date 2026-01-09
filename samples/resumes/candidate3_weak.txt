@@ -1,0 +1,42 @@
+DAVID THOMPSON
+Developer & Tech Enthusiast
+Email: david.t@email.com
+
+PROFESSIONAL PROFILE
+Highly skilled developer with extensive experience in JavaScript JavaScript JavaScript React React React Node.js Node.js Python Python Python TypeScript TypeScript. Expert in full-stack development full-stack development full-stack development. Proficient in AWS AWS AWS Docker Docker Kubernetes Kubernetes microservices microservices RESTful APIs RESTful APIs GraphQL GraphQL PostgreSQL PostgreSQL MongoDB MongoDB.
+
+CORE COMPETENCIES
+JavaScript, React, React.js, ReactJS, Node, Node.js, NodeJS, Python, TypeScript, TypeScript, Full-Stack, Full Stack Development, Frontend, Backend, AWS, Cloud, Docker, Kubernetes, Microservices, REST API, RESTful, GraphQL, SQL, NoSQL, PostgreSQL, Postgres, MongoDB, Mongo, Database, CI/CD, DevOps, Agile, Scrum
+
+WORK HISTORY
+
+Full-Stack Developer | Various Companies | 2019 - Present
+- Developed applications using JavaScript React Node.js TypeScript
+- Worked with databases PostgreSQL MongoDB
+- Implemented microservices architecture microservices
+- Used AWS cloud services Docker Kubernetes
+- Built RESTful APIs GraphQL APIs
+- Agile development Scrum methodologies
+
+Developer | Tech Startup | 2018 - 2019
+- JavaScript development React frontend
+- Node.js backend development
+- Database management SQL NoSQL
+
+TECHNICAL EXPERTISE
+Frontend Technologies: React, React.js, JavaScript, TypeScript, HTML5, CSS3, Redux, Next.js, Vue.js, Angular
+Backend Technologies: Node.js, Python, Express, FastAPI, Django, Flask, REST, GraphQL, Microservices
+Databases: PostgreSQL, MySQL, MongoDB, Redis, DynamoDB, Cassandra
+Cloud & Infrastructure: AWS, Azure, GCP, Docker, Kubernetes, Jenkins, CI/CD, Terraform
+Additional Skills: Git, GitHub, GitLab, JIRA, Agile, Scrum, TDD, System Design, Architecture
+
+EDUCATION
+Computer Science Degree
+Online University | 2015 - 2018
+
+ACHIEVEMENTS
+- Built scalable applications
+- Worked with modern technologies
+- Strong problem-solving skills
+- Excellent team collaboration
+- Fast learner and adaptable
