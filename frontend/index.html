@@ -293,6 +293,28 @@
         .warning-section .section-title::before {
             background: #dc2626;
         }
+
+        .download-btn {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: white;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(5, 150, 105, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(5, 150, 105, 0.4);
+        }
     </style>
 </head>
 
@@ -328,11 +350,13 @@
         </div>
     </div>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script>
         const form = document.getElementById('analysisForm');
         const loading = document.getElementById('loading');
         const results = document.getElementById('results');
         const submitBtn = document.getElementById('submitBtn');
+        let currentData = null;
 
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -360,6 +384,7 @@
                 }
 
                 const data = await response.json();
+                currentData = data;
                 displayResults(data);
 
             } catch (error) {
@@ -376,10 +401,157 @@
             return 'score-low';
         }
 
+        function downloadPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            const pageWidth = doc.internal.pageSize.getWidth();
+            const margin = 20;
+            const maxWidth = pageWidth - 2 * margin;
+            let yPos = 20;
+
+            // Title
+            doc.setFontSize(20);
+            doc.setTextColor(30, 60, 114);
+            doc.text('AI Hiring Agent - Candidate Evaluation Report', margin, yPos);
+            yPos += 10;
+
+            // Job title
+            doc.setFontSize(14);
+            doc.setTextColor(100, 116, 139);
+            doc.text(currentData.job_title, margin, yPos);
+            yPos += 8;
+
+            doc.setFontSize(10);
+            doc.text(`Total Candidates Analyzed: ${currentData.total_candidates}`, margin, yPos);
+            yPos += 15;
+
+            // Sort candidates by score
+            const sorted = currentData.results.sort((a, b) => b.score - a.score);
+
+            sorted.forEach((candidate, index) => {
+                // Check if we need a new page
+                if (yPos > 250) {
+                    doc.addPage();
+                    yPos = 20;
+                }
+
+                // Candidate header
+                doc.setFontSize(16);
+                doc.setTextColor(30, 60, 114);
+                doc.text(`#${index + 1} ${candidate.candidate_name}`, margin, yPos);
+
+                // Score badge
+                doc.setFontSize(14);
+                const scoreColor = candidate.score >= 75 ? [5, 150, 105] :
+                    candidate.score >= 50 ? [217, 119, 6] : [220, 38, 38];
+                doc.setTextColor(...scoreColor);
+                doc.text(`Score: ${candidate.score}/100`, pageWidth - 50, yPos);
+                yPos += 10;
+
+                // Reasoning
+                doc.setFontSize(11);
+                doc.setTextColor(51, 65, 85);
+                doc.setFont(undefined, 'bold');
+                doc.text('Evaluation Summary:', margin, yPos);
+                yPos += 6;
+                doc.setFont(undefined, 'normal');
+                const reasoningLines = doc.splitTextToSize(candidate.reasoning, maxWidth);
+                doc.text(reasoningLines, margin, yPos);
+                yPos += reasoningLines.length * 5 + 5;
+
+                // Strengths
+                if (candidate.strengths.length > 0) {
+                    if (yPos > 240) {
+                        doc.addPage();
+                        yPos = 20;
+                    }
+                    doc.setFont(undefined, 'bold');
+                    doc.text('Key Strengths:', margin, yPos);
+                    yPos += 6;
+                    doc.setFont(undefined, 'normal');
+                    candidate.strengths.forEach(strength => {
+                        const lines = doc.splitTextToSize(`• ${strength}`, maxWidth - 5);
+                        doc.text(lines, margin + 5, yPos);
+                        yPos += lines.length * 5;
+                    });
+                    yPos += 3;
+                }
+
+                // Gaps
+                if (candidate.gaps.length > 0) {
+                    if (yPos > 240) {
+                        doc.addPage();
+                        yPos = 20;
+                    }
+                    doc.setFont(undefined, 'bold');
+                    doc.text('Identified Gaps:', margin, yPos);
+                    yPos += 6;
+                    doc.setFont(undefined, 'normal');
+                    candidate.gaps.forEach(gap => {
+                        const lines = doc.splitTextToSize(`• ${gap}`, maxWidth - 5);
+                        doc.text(lines, margin + 5, yPos);
+                        yPos += lines.length * 5;
+                    });
+                    yPos += 3;
+                }
+
+                // Inconsistencies
+                if (candidate.inconsistencies && candidate.inconsistencies.length > 0) {
+                    if (yPos > 240) {
+                        doc.addPage();
+                        yPos = 20;
+                    }
+                    doc.setFont(undefined, 'bold');
+                    doc.setTextColor(220, 38, 38);
+                    doc.text('Inconsistencies Detected:', margin, yPos);
+                    yPos += 6;
+                    doc.setFont(undefined, 'normal');
+                    doc.setTextColor(51, 65, 85);
+                    candidate.inconsistencies.forEach(inc => {
+                        const lines = doc.splitTextToSize(`• ${inc}`, maxWidth - 5);
+                        doc.text(lines, margin + 5, yPos);
+                        yPos += lines.length * 5;
+                    });
+                    yPos += 3;
+                }
+
+                // Interview Questions
+                if (yPos > 200) {
+                    doc.addPage();
+                    yPos = 20;
+                }
+                doc.setFont(undefined, 'bold');
+                doc.setTextColor(30, 60, 114);
+                doc.text('Recommended Interview Questions:', margin, yPos);
+                yPos += 6;
+                doc.setFont(undefined, 'normal');
+                doc.setTextColor(51, 65, 85);
+                candidate.interview_questions.forEach((q, i) => {
+                    if (yPos > 270) {
+                        doc.addPage();
+                        yPos = 20;
+                    }
+                    const lines = doc.splitTextToSize(`Q${i + 1}: ${q}`, maxWidth - 5);
+                    doc.text(lines, margin + 5, yPos);
+                    yPos += lines.length * 5 + 2;
+                });
+
+                yPos += 10;
+            });
+
+            // Save the PDF
+            const timestamp = new Date().toISOString().split('T')[0];
+            doc.save(`candidate-evaluation-${timestamp}.pdf`);
+        }
+
         function displayResults(data) {
             const sorted = data.results.sort((a, b) => b.score - a.score);
 
             let html = `
+                <button class="download-btn" onclick="downloadPDF()">
+                    📥 Download PDF Report
+                </button>
                 <div class="results-header">
                     <h2>${data.job_title}</h2>
                     <p>Analyzed ${data.total_candidates} candidate${data.total_candidates > 1 ? 's' : ''} • Sorted by score (highest first)</p>
